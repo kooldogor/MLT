@@ -1,114 +1,109 @@
 # OnClass (온클)
 
-수업 중 교사와 학생이 실시간으로 주고받는 **쌍방향 수업 웹앱**입니다.
-교사는 노트북을 전자칠판에 연결해 프레젠테이션처럼 수업을 넘기고, 학생은 태블릿에서 활동하며, 학생의 응답은 바로 칠판에 모입니다.
+성균관대학교 문헌정보학(메타데이터 · 시맨틱 웹 · 온톨로지) 대학 강의를 위해 만든 **실시간 쌍방향 수업 웹앱**입니다.
 
-첫 번째 수업으로 **통합과학2 「과학 기술 사회에서 빅데이터 활용」(2차시)**이 들어 있습니다.
+교수자는 **노트북(발표자 화면) · 강의실 프로젝터 · 아이패드/갤럭시 탭** 3개 화면을 실시간으로 연동해 강의하고, 학생은 성균관대 Google 계정(`@g.skku.edu`)으로 참여해 퀴즈·투표·팀 보드·슬라이드 필기·메모 활동에 실시간으로 참여합니다.
 
-- 배포: https://hyun-sem-classroom.web.app
-- 미리보기(로그인 없이, 저장 안 됨): https://hyun-sem-classroom.web.app/preview
+- **배포 주소**: https://hyun-sem-classroom.web.app
+- **미리보기 (로그인 없이, 저장 안 됨)**: https://hyun-sem-classroom.web.app/preview
+
+---
 
 ## 주요 기능
 
 | 대상 | 기능 |
 |---|---|
-| 교사 | **발표자 모드**: 노트북에는 현재·다음 슬라이드, 발표자 노트, 타이머, 모둠별 응답이 보이고, 칠판 창에는 슬라이드만 보입니다. 두 창은 BroadcastChannel로 동기화되며 키보드와 프레젠터 리모컨으로 조작합니다 |
-| 교사 | 학생 응답 **칠판에 띄우기**, 모둠 대표 지정, 의사결정 과제의 **학급 결정 집계**(실시간 막대) |
-| 교사 | 응답 모아보기(모둠별 열), 인쇄, CSV 내보내기 |
-| 학생 | QR이나 수업 코드로 참여, 교사 화면 따라가기(혼자 넘기지 않음), 자동 저장, 끝난 수업은 처음부터 끝까지 넘겨 보며 복습 |
-| 학생 | 터치로 쓰는 분석 도구: 데이터 표, 요약 통계, 그래프 만들기, 산점도·상관계수, 교내 센서(요일별 그래프·히트맵) |
-| 학생 | 과제 유형: 서술형, 선택형, 순서 맞추기, 상관계수 기록표, 관계 분류, 의사결정, 역할 미션, 여러 칸 서술, **모든 슬라이드 메모** |
-| 관리 | 전체 시스템 관리자 고정, 교사 권한 **요청 → 관리자 승인** |
-| 교사 | **캔바식 수업 자료 편집기**: 자유 배치(끌기·크기·회전·정렬선), 글·도형·그림·결과 위젯·QR, 레이아웃, 실행 취소, 자료실(복사·공유) |
-| 교사 | **멘티미터·카훗 활동**: 투표, 단어 구름, 의견 보드, 척도, 시간 점수·순위가 있는 퀴즈 |
-| 교사 | **반별 누가기록**: 학생별 활동 타임라인, 엑셀(학생별 요약·활동 상세·수업 목록) |
+| **3화면 실시간 연동** | **교수자 화면(노트북) ↔ 프로젝터 전용 화면 ↔ 아이패드(Apple Pencil) · 갤럭시 탭(S펜)** 간 슬라이드 이동, 펜 판서, **🔴 실시간 레이저 포인터**, **학생 응답 띄우기**, **유튜브 재생/정지**를 실시간 동기화합니다 |
+| **프로젝터 전용 모드** | `?mode=projector` — 도구 막대·발표자 노트 없이 순수 16:9 슬라이드, 태블릿 판서, 레이저 포인터, 실시간 학생 응답만 깔끔하게 송출합니다 |
+| **태블릿 판서 · 리모컨** | `?pen=1&mode=tablet` — Apple Pencil · S펜 손바닥 무시(Palm Rejection), 펜·형광펜·지우개, **🔴 레이저 포인터(`L`)**, **📝 태블릿 전용 발표자 노트**(프로젝터 비노출), 즉석 새 판·즉석 질문 전송을 지원합니다 |
+| **교수자 발표자 화면** | 현재·다음 슬라이드, 발표자 노트, 학생 화면 미리보기, 팀별 응답 관리, 학생 답·필기 프로젝터 띄우기, 팀 대표 지정, 📡 기기 연동 QR 허브 |
+| **실시간 참여 활동** | 투표(실시간 막대), 단어 구름, 의견 보드(포스트잇), 척도, 카훗형 시간 점수 퀴즈, 선택형, 순서 맞추기, 서술형(서식·사진·링크 첨부), 의사결정 집계, **팀 공동 서술형 · 팀 보드 슬라이드**, 슬라이드별 필기·메모 |
+| **캔바식 자료 편집기** | 자유 배치(끌기·크기·회전·정렬선), 서식·수식(KaTeX/MathLive), 도형·이미지·GIF·유튜브, PPTX/PDF 가져오기, AI 수업 자료 자동 생성, 레시피 마법사, 7가지 테마 |
+| **강좌별 참여 기록** | 강좌/분반별 학생 참여 타임라인, 응답 모아보기·인쇄·CSV 및 엑셀(`.xlsx`) 내보내기 |
+| **인증 · 권한** | **Google 계정 로그인(`@g.skku.edu` 권장)** 및 이메일/비밀번호 로그인 지원, 시스템 관리자 고정(`kooldogor@gmail.com`), 교수자 권한 요청 → 관리자 승인 |
 
-## 빅데이터 수업 구성
+---
 
-| 차시 | 흐름 |
-|---|---|
-| 1 | 빅데이터란? → 과학 기술 사회와 빅데이터 → 실시간 생활 데이터·피지컬 컴퓨팅 → **공공데이터포털에서 데이터를 찾아 해결할 문제와 결정 쓰기** → 모둠 토론 |
-| 2 | 가상 빅데이터 정제 → 요약 통계 → 시각화 → **선유고 교내 센서 탐구와 의사결정** → 상관·인과 → 원인 추론 → **역할 미션(결정)** → 발표 → 정리 |
+## 기본 내장 수업 자료
 
-가상 데이터는 시드가 고정된 생성기로 만듭니다. 그래서 언제나 같은 데이터가 나옵니다.
-- **가온시 데이터** (`src/data/generateDataset.js`): 5개 구 × 365일 × 20개 변수
-  - 일부러 심어 둔 패턴: 계절, 풍향, 비, 지역 차이
-  - 상관 ≠ 인과 함정: 아이스크림 판매량 ↔ 미세먼지
-  - 정제 활동용 센서 오류값: -999, 9999
-- **선유고등학교 교내 센서 데이터** (`src/data/schoolData.js`): 4곳 × 1주일 × 30분 간격
-  - 등교 시간 현관, 청소 시간 교실, 조리 시간 급식실, 체육 시간 운동장에서 농도가 오르도록 만들었습니다.
+기본 샘플 수업으로 **문헌정보학 1주차 「메타데이터와 시맨틱 웹 개론」** (`src/lessons/builtin/semanticWeb.js`)이 들어 있습니다.
+
+- 표지(참여 QR) → 메타데이터 생각 열기(단어 구름) → 메타데이터 3유형(기술·구조·관리) → Dublin Core 핵심 요소 확인(선택형) → 시맨틱 웹과 RDF 트리플(주어-술어-목적어) → RDF 트리플 직접 작성(팀 토론·서술형) → 정리 및 성찰
+
+---
 
 ## 기술 스택
 
-- React 18, Vite 5, Tailwind CSS 3, react-router 6
-- Chart.js 4 (react-chartjs-2), qrcode
-- Firebase: Authentication(Google), Cloud Firestore, Hosting
-- 테스트: Vitest, @firebase/rules-unit-testing (Firestore 에뮬레이터)
+- **Frontend**: React 18, Vite 5, Tailwind CSS 3, React Router 6
+- **UI · 편집기**: `react-moveable`, `perfect-freehand`, `katex`, `mathlive`, `qrcode`, `jszip`, `pdfjs-dist`, `exceljs`
+- **Backend**: Firebase (`hyun-sem-classroom`) — Authentication (Google + Email/Password), Cloud Firestore (`asia-northeast3` 서울), Hosting, Storage
+- **Test**: Vitest, `@firebase/rules-unit-testing`
+
+---
 
 ## 폴더 구조
 
-```
+```text
 src/
-  data/        가상 데이터 생성기, 변수 사전
-  lesson/      수업 내용 — slides.js(슬라이드·발표자 노트), tasks.js(과제), roles.js(역할 카드)
-  lib/         통계 함수, 차트 설정 → Chart.js 변환
   components/
-    analysis/  학생용 분석 도구
-    slides/    칠판 무대(1600×900), 슬라이드 블록, 학생 슬라이드
-    tasks/     과제 입력·보기
-  pages/       학생(참여·수업), 교사(홈·발표자·칠판·모아보기), 관리자, 미리보기
-  services/    Firestore 읽기·쓰기
-tests/         데이터 패턴 테스트, 보안 규칙 테스트
+    canvas/      1600×900 슬라이드 캔버스, 판서 레이어, 실시간 결과 위젯
+    groupwork/   팀 공동 서술형, 팀 보드 슬라이드
+    ink/         스타일러스 판서 입력층(DrawSurface), 실시간 레이저 포인터(LaserOverlay)
+    math/        KaTeX · MathLive 수식 편집기
+    notes/       학생 전체화면 슬라이드 필기장
+    slides/      무대(ScaledStage), 스포트라이트, QR, 학생 슬라이드
+    tasks/       활동 입력·보기 컴포넌트
+    teacher/     교수자 셸, 수업 설정·팀 편성·AI 자료 생성·PPT/PDF 가져오기 시트
+  hooks/         인증, 세션 실시간 구독, BroadcastChannel 동기화, 자동 저장
+  lesson/        과제 응답 판정·요약(tasks.js)
+  lessons/       슬라이드 모델·색인·테마·레이아웃·레시피·AI 개요 변환·기본 수업(builtin/)
+  pages/
+    admin/       교수자 권한 승인 관리
+    student/     학생 참여(Join), 실시간 수업 화면(Lesson)
+    teacher/     교수자 홈, 발표자 화면(Presenter), 프로젝터/태블릿(Screen·Pen), 자료실, 편집기, 모아보기, 참여 기록
+  services/      Firebase Auth · Firestore · Storage 연동
+tests/           단위 테스트 및 보안 규칙 테스트
 ```
 
-수업 내용(슬라이드 문구, 발표자 노트, 과제)은 `src/lesson/`에서 고칩니다.
+---
 
 ## 시작하기
 
 ```bash
-npm install          # 의존성 설치 + 커밋 전 비밀 검사 훅 연결
-npm run dev          # http://localhost:5180
-npm test             # 통계·가상 데이터 패턴 테스트
-npm run test:rules   # Firestore 보안 규칙 테스트 (Java 필요)
-npm run deploy       # 빌드 후 Firebase에 배포
+npm install          # 의존성 설치 및 pre-commit 시크릿 검사 훅 연결
+npm run dev          # 로컬 개발 서버 (http://localhost:5180)
+npm test             # 단위 테스트 (Vitest)
+npm run test:rules   # Firestore / Storage 보안 규칙 테스트 (Java 필요)
+npm run build        # 프로덕션 빌드 (dist/)
+npm run check:secrets # 민감 정보(키/토큰) 포함 여부 점검
 ```
 
-## Firebase 설정 메모
+### Firebase 배포
 
-- **호스팅 사이트 2개**에 같은 앱을 배포합니다(`firebase.json`의 hosting target `bigdata`, `live`).
-- **로그인 창 주소(`authDomain`)는 지금 접속한 호스팅 주소(`*.web.app`)를 씁니다.** 학교망이 `*.firebaseapp.com`을 막는 경우가 있어서입니다. 목록은 `src/firebase.js`의 `HOSTING_DOMAINS`에 있습니다.
-- **새 호스팅 주소를 추가할 때** 해야 할 일
-  1. Google Cloud 콘솔의 OAuth 클라이언트 'Web client (auto created by Google Service)'에 승인된 JavaScript 원본 `https://<주소>`와 승인된 리디렉션 URI `https://<주소>/__/auth/handler`를 등록
-  2. Firebase Authentication의 허용 도메인에 추가
-  3. 웹 API 키의 허용 주소(HTTP 리퍼러)에 `https://<주소>/*` 추가 — API 키는 등록된 주소에서만 쓸 수 있게 제한되어 있습니다
-  4. `HOSTING_DOMAINS`에 추가하고 배포
-- **권한 구조** (`users/{uid}.role`)
-  - 사용자 역할은 student → teacher_pending(본인 요청) → teacher(관리자 승인) 순서로 바뀝니다.
-  - 전체 시스템 관리자는 `firestore.rules`의 `isAdmin()`과 `src/firebase.js`의 `SUPER_ADMIN_EMAIL`에 같은 이메일로 고정되어 있습니다. 바꿀 때는 두 곳을 함께 고칩니다.
-- **데이터 구조**: `sessions/{id}` 아래에 `members/{uid}`(참여 학생)와 `responses/{uid}`(답, 메모)가 있습니다.
+```bash
+npm run build
+npx -y firebase-tools@latest deploy --only hosting --project hyun-sem-classroom
+```
 
-## 보안
+보안 규칙·인덱스 배포:
 
-이 저장소는 공개되어 있습니다. 다음 원칙을 지킵니다.
+```bash
+npx -y firebase-tools@latest deploy --only firestore --project hyun-sem-classroom
+```
 
-- **올라가도 되는 것**
-  - `src/firebase.js`의 Firebase 웹 설정(apiKey 포함)은 브라우저에 공개되는 값입니다.
-  - 데이터 접근은 `firestore.rules`가 막습니다. 학생은 자기 문서만, 교사는 자기 수업만, 관리자는 전체를 다룹니다.
-- **절대 올리면 안 되는 것**
-  - 서비스 계정 키(`*-firebase-adminsdk-*.json`)
-  - `.env` 파일
-  - Cloud Functions의 비밀 값
-  - OAuth 클라이언트 보안 비밀
-  - 학생 데이터 내보내기(CSV, 에뮬레이터 데이터)
-- **비밀 값을 두는 곳**
-  - 앞으로 Cloud Functions를 추가하면 비밀 값은 `firebase functions:secrets:set`(Secret Manager)으로 넣습니다.
-  - 로컬에서만 쓰는 값은 `.env.local`에 둡니다. 모두 `.gitignore`에 들어 있습니다.
-- **커밋 전 자동 검사**
-  - `.githooks/pre-commit`이 `scripts/check-secrets.mjs`를 실행합니다.
-  - 개인 키, 서비스 계정, 토큰, API 키 패턴이 보이면 커밋을 막습니다.
-  - `npm install` 때 훅이 자동으로 연결되고, 직접 검사하려면 `npm run check:secrets`를 실행합니다.
+---
 
-## 문서
+## Firebase 구성 및 보안 원칙
 
-- `수업운영안내.md`: 교사용 운영 안내(전자칠판 연결, 단축키, 발표시키기, 교사 승인)
-- `CLAUDE.md`: 개발 규칙과 구조 요약
+- **Firebase 프로젝트**: `hyun-sem-classroom` (`https://hyun-sem-classroom.web.app`)
+- **인증 방식**: Google 로그인(기본) + 이메일/비밀번호 로그인(보조)
+- **권한 구조 (`users/{uid}.role`)**: `student` → `teacher_pending`(교수자 권한 요청) → `teacher`(관리자 승인). 전체 시스템 관리자는 `src/firebase.js`의 `SUPER_ADMIN_EMAIL`과 `firestore.rules`의 `isAdmin()`에 동일하게 고정되어 있습니다.
+- **데이터 보안**: 브라우저용 Firebase 웹 설정(`src/firebase.js`)은 공개되어도 안전하며, 실제 데이터 접근은 `firestore.rules`로 통제합니다(학생은 본인 문서와 참여 세션만, 교수자는 본인 강좌·수업만 접근).
+- **절대 커밋 금지**: 서비스 계정 키(`*-firebase-adminsdk-*.json`), `.env*`, 학생 응답 내보내기 파일(`.xlsx`, `*_응답.csv`). 커밋 전 `scripts/check-secrets.mjs`로 자동 검사합니다.
+
+---
+
+## 관련 문서
+
+- [`수업운영안내.md`](./수업운영안내.md): 교수자용 강의실 운영 안내 (3화면 연동, 단축키, 팀 편성, 자료 편집)
+- [`CLAUDE.md`](./CLAUDE.md): 프로젝트 아키텍처와 개발 규칙 요약
