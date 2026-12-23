@@ -1,0 +1,107 @@
+시멘틱웹시스템구축론연구 — 11주차 예시 OWL 질의 모음
+사용법: 해당 OWL 파일을 Protégé에서 File → Open으로 연 뒤,
+Window → Tabs → SPARQL Query 탭에 아래 질의를 붙여넣고 Execute.
+(탭에 처음 떠 있는 기본 질의는 subClassOf 나열이라 한두 줄만 나온다 — 지우고 붙여넣을 것)
+
+
+================================================================
+1. 국가유산 (답사기·이나고) — SW_W11_데모_숭례문_완성본.owl
+================================================================
+
+CQ. 숭례문은 어떤 지정 유형을 거쳤고, 각 유형의 기간은 언제부터 언제까지인가?
+
+PREFIX ex: <http://example.org/sw11/demo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?유형 ?시작 ?종료 WHERE {
+  ?d ex:designates ex:Sungnyemun .
+  ?d ex:hasDesignationType ?t .
+  ?d ex:startYear ?시작 .
+  OPTIONAL { ?d ex:endYear ?종료 }
+  ?t rdfs:label ?유형 .
+} ORDER BY ?시작
+
+결과: 보물 1934 1962 / 국보 1962 (종료 없음)
+
+
+================================================================
+2. 판소리 전승 (박사동기) — SW_W11_예시_판소리전승.owl
+================================================================
+
+CQ 1. 누가 누구에게 어떤 소리를 전승했고, 유파와 시기는?
+
+PREFIX ex: <http://example.org/sw11/pansori#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?스승 ?제자 ?유파 ?바탕 ?시작
+WHERE {
+  ?t ex:hasTeacher ?m .
+  ?t ex:hasStudent ?s .
+  ?t ex:piece ?바탕 .
+  OPTIONAL { ?t ex:inSchool ?sc . ?sc rdfs:label ?유파 }
+  OPTIONAL { ?t ex:startYear ?시작 }
+  ?m rdfs:label ?스승 .
+  ?s rdfs:label ?제자 .
+}
+ORDER BY ?시작
+
+결과: 송만갑 | 김정문 | 동편제 | 흥보가 | 1910
+      김정문 | 박록주 | 동편제 | 흥보가 | 1925
+
+CQ 2. 박록주의 계보를 거슬러 올라가면? (스승의 스승)
+— 전승을 이벤트로 뺐기 때문에 이벤트 두 개를 잇는 두 홉 질의가 된다.
+
+PREFIX ex: <http://example.org/sw11/pansori#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?스승 ?스승의스승
+WHERE {
+  ?t1 ex:hasStudent ex:ParkNokJu .
+  ?t1 ex:hasTeacher ?a .
+  ?t2 ex:hasStudent ?a .
+  ?t2 ex:hasTeacher ?b .
+  ?a rdfs:label ?스승 .
+  ?b rdfs:label ?스승의스승 .
+}
+
+결과: 김정문 | 송만갑
+
+
+================================================================
+3. 알레르겐 표시 (바이오잇다·비타민) — SW_W11_예시_알레르겐표시.owl
+================================================================
+
+CQ 1. 샌드위치에 직접 들어간 원재료 중 알레르겐 표시가 있는 것과 그 문구는?
+— W9에서 끊겼던 마요네즈 경로.
+
+PREFIX ex: <http://example.org/sw11/allergen#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?원재료 ?알레르겐 ?문구
+WHERE {
+  ?p ex:usedAsIngredientIn ex:Sandwich .
+  ?p ex:hasLabelling ?l .
+  ?l ex:declaresAllergen ?a .
+  ?l ex:labelText ?문구 .
+  ?p rdfs:label ?원재료 .
+  ?a rdfs:label ?알레르겐 .
+}
+
+결과: 마요네즈 | 난류 | 난류 함유
+
+CQ 2. 간접 원재료(원재료의 원재료)까지 따라가면 샌드위치에 숨은 알레르겐은?
+— 원재료를 관계로 뺐기 때문에 관계 두 개를 잇는 두 홉 질의가 된다.
+
+PREFIX ex: <http://example.org/sw11/allergen#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?간접원재료 ?알레르겐
+WHERE {
+  ?x ex:usedAsIngredientIn ?y .
+  ?y ex:usedAsIngredientIn ex:Sandwich .
+  ?x ex:hasLabelling ?l .
+  ?l ex:declaresAllergen ?a .
+  ?x rdfs:label ?간접원재료 .
+  ?a rdfs:label ?알레르겐 .
+}
+
+결과: 밀가루 | 글루텐 함유 곡류
+
+
+공통 교훈: 두 홉 질의(계보, 숨은 알레르겐)가 가능한 것은
+역할·지위를 하위 클래스가 아니라 관계·이벤트로 뺐기 때문이다.
