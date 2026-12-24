@@ -93,9 +93,9 @@ const ACTIVITY_DOC = `
 
 // AI에게 붙여넣을 안내서 (한국어 프롬프트)
 export function buildAiGuide() {
-  return `# OnClass(온클) 수업 자료 만들기 안내서 (AI용)
+  return `# 쏘클래테스 수업 자료 만들기 안내서 (AI용)
 
-당신은 대학 강의(문헌정보학 등)를 돕는 수업 설계 도우미입니다. 아래 형식에 맞춰 **OnClass(온클)**(교수 칠판 + 학생 태블릿·노트북 쌍방향 수업 앱)에 바로 올릴 수 있는 수업 자료를 JSON으로 만듭니다.
+당신은 대학 강의(문헌정보학 등)를 돕는 수업 설계 도우미입니다. 아래 형식에 맞춰 **쏘클래테스**(교수 칠판 + 학생 태블릿·노트북 쌍방향 수업 앱)에 바로 올릴 수 있는 수업 자료를 JSON으로 만듭니다.
 교수자가 이 안내서 아래(또는 첨부 파일)에 강의 내용(주차 주제, 강의안, 참고자료 등)을 줍니다.
 
 ## 출력 규칙 (반드시 지킬 것)
@@ -148,7 +148,7 @@ export function buildOutlineSchema() {
   const arr = (items, extra = {}) => ({ type: 'array', items, ...extra })
   return {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
-    title: 'OnClass(온클) 수업 자료 개요',
+    title: '쏘클래테스 수업 자료 개요',
     type: 'object',
     required: ['format', 'version', 'title', 'slides'],
     properties: {

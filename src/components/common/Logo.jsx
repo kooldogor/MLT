@@ -1,4 +1,4 @@
-// OnClass(온클) 로고: 밝은 에메랄드 보드 + 지식 그래프 연결 + ON 포인트
+// 쏘클래테스 로고: 밝은 에메랄드 보드 + 지식 그래프 연결 + ON 포인트
 export function LogoMark({ size = 40, className = '' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" className={className} aria-hidden="true">
@@ -19,10 +19,10 @@ export function Logo({ size = 40, light = false }) {
     <div className="flex items-center gap-3">
       <LogoMark size={size} />
       <div className="leading-tight">
-        <div className={`whitespace-nowrap font-extrabold tracking-tight ${light ? 'text-white' : 'text-brand-dark'}`} style={{ fontSize: size * 0.55 }}>
-          OnClass
+        <div className={`whitespace-nowrap font-extrabold tracking-tight ${light ? 'text-white' : 'text-brand-dark'}`} style={{ fontSize: size * 0.52 }}>
+          쏘클래테스
         </div>
-        <div className={`text-xs ${light ? 'text-white/75' : 'text-emerald-700/70'}`}>온클</div>
+        <div className={`text-xs ${light ? 'text-white/75' : 'text-emerald-700/70'}`}>대학 문헌정보학</div>
       </div>
     </div>
   )

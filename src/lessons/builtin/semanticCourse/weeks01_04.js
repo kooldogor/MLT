@@ -1,0 +1,413 @@
+// 1~4주차: 시멘틱웹 개론, 집합·함수·olog, 곱과 쌍대곱, 그래프·순서·스키마
+import {
+  ACCENT,
+  NAVY,
+  activitySlide,
+  boardSlide,
+  buildWeekLesson,
+  callout,
+  card,
+  codeBox,
+  contentSlide,
+  coverSlide,
+  formula,
+  poll,
+  quiz,
+  summarySlide,
+  table,
+} from './helpers.js'
+
+// ── 1주차: Opening — 시멘틱웹 시스템 ──
+export const WEEK_01 = buildWeekLesson({
+  id: 'overview',
+  week: 1,
+  shortTitle: '시멘틱웹 시스템 개론',
+  phase: '이론 · 오리엔테이션',
+  slides: [
+    coverSlide({
+      id: 'w01_cover',
+      week: 1,
+      phase: '이론',
+      mainTitle: 'Opening:\n시멘틱웹 시스템',
+      subtitle: '문서의 웹에서 데이터의 웹으로.\n주장이 아니라 논리적 평가로 설계의 타당성을 입증하는 한 학기',
+      reading: 'Glushko, Organizing Informatics 6장 발췌 (6.3 온톨로지, 6.8.1 시멘틱웹과 링크드데이터)',
+      notes: '수업 시작 전 QR을 띄워 학생들의 Google 계정(@g.skku.edu) 접속을 확인합니다. 한 학기 목표는 "직접 설계하고 평가를 통과한 온톨로지 기반 KG를 웹에 공개하는 것"임을 강조합니다. (3분)',
+    }),
+    activitySlide({
+      id: 'w01_open',
+      step: '생각 열기',
+      heading: '“시멘틱 웹 · 온톨로지” 하면 무엇이 떠오르나요?',
+      activity: {
+        id: 'w01_open',
+        type: 'wordcloud',
+        prompt: '메타데이터·시맨틱 웹·온톨로지와 관련해 떠오르는 단어나 경험을 1~3개 적어 보세요.',
+        maxWords: 3,
+      },
+      notes: '정보조직(분류·시소러스·전거제어)과 상징적 AI(지식표현·논리·추론) 두 전통의 단어가 섞여 나오도록 유도합니다. (5분)',
+    }),
+    contentSlide({
+      id: 'w01_roadmap',
+      step: '한 학기 지도',
+      heading: '16주 흐름과 평가 구조',
+      notes: '출석을 따로 평가하지 않고 주차별 제출물이 곧 출석임을 안내합니다. 기말 프로젝트 35점 + 발표 10점 비중을 강조하세요. (6분)',
+      elements: [
+        ...card(80, 196, 460, 260, '1–7주 · 이론', '집합론과 카테고리론(Spivak),\n기술논리(DL)·RDF·OWL,\nOWA/CWA.\n• 퀴즈(3주) + 종합시험(7주)', { color: NAVY, size: 25 }),
+        ...card(570, 196, 460, 260, '8–14주 · 구축', 'Git/Protégé 온보딩,\nCQ 설계·OntoClean·OOPS!,\nKG·위키데이터·SHACL·발행', { color: ACCENT, size: 25 }),
+        ...card(1060, 196, 460, 260, '15–16주 · 발표', '역량질문(CQ) 충족 직접 시연,\n종합 토론 (KG-RAG 소개)', { color: NAVY, size: 25 }),
+        ...table(80, 496, [300, 200, 940], 70, [
+          ['평가 항목', '비중', '핵심 내용'],
+          ['과제와 토론', '25%', '이론 연습문제·olog 과제 + 구축 랩 (최저 1회 자동 제외)'],
+          ['퀴즈 / 이론 종합시험', '10% / 20%', '3주차 퀴즈(olog·가환도표) · 7주차 이론 종합시험'],
+          ['기말 프로젝트 / 발표', '35% / 10%', '설계+CQ(10) · 평가 리포트(10) · KG·연계·발행(15) · 시연(10)'],
+        ], { size: 23 }),
+      ],
+    }),
+    contentSlide({
+      id: 'w01_ladder',
+      step: '핵심 개념 1 · Glushko 6.3',
+      heading: '표현력의 사다리: 어디까지 올라갈까?',
+      notes: '사다리를 올라갈수록 표현력과 기계 추론 가능성은 커지지만 구축 비용도 커집니다. "우리 목적에 필요한 만큼만 올라간다"가 설계의 핵심 판단입니다. (7분)',
+      elements: [
+        ...table(80, 196, [340, 560, 540], 104, [
+          ['단계', '포함하는 구조', '예시 / 가능 작업'],
+          ['1. 용어목록', '통제된 이름들, 동의어 정리', '권위 파일, 키워드 리스트'],
+          ['2. 분류 / 택소노미', '계층 (broader / narrower)', 'KDC, DDC, 폴더 트리'],
+          ['3. 시소러스', '계층 + 연관(RT) + 용법(UF/USE)', 'MeSH, AAT, 국립중앙도서관 주제명'],
+          ['4. 온톨로지', '클래스, 속성, 제약, 공리', '기계 추론기(Reasoner) 자동 분류'],
+        ], { size: 25 }),
+        ...callout(650, 130, '💡 설계 판단의 핵심: 올라갈수록 의미 표현과 추론이 가능해지지만 구축 비용이 커집니다. "우리 목적(역량질문)에 필요한 만큼만 올라간다."'),
+      ],
+    }),
+    contentSlide({
+      id: 'w01_whymath',
+      step: '핵심 개념 2 · 링크드데이터 & 수학',
+      heading: '왜 수학부터 시작하는가? + 링크드데이터 4원칙',
+      notes: 'OWL 구문은 표기법일 뿐이며 그 뒤에 카테고리론 구조가 있습니다. 또한 버너스 리의 링크드데이터 4원칙이 14주차 웹 발행까지 이어짐을 보여줍니다. (8분)',
+      elements: [
+        ...card(80, 196, 690, 400, '📐 수학적 기초와 온톨로지의 대응', '• 스키마 = 카테고리 (대상과 화살표)\n• 인스턴스(데이터) = Set으로 가는 함자\n• 클래스 계층 = 순서 구조(partial order)\n• 속성 = 함수와 관계\n\n(출처: Spivak, Category Theory for the Sciences)', { color: NAVY, size: 27 }),
+        ...card(810, 196, 710, 400, '🌐 Berners-Lee 링크드데이터 4원칙 (2006)', '1. 사물(Thing)에 URI로 이름을 준다\n2. HTTP URI를 쓴다 (조회 가능하게)\n3. 조회하면 표준(RDF)으로 유용한 정보를 준다\n4. 다른 URI로 링크를 건다 (발견 가능하게)\n\n예: Wikidata(1억+ 엔티티), schema.org, 구글 지식패널', { color: ACCENT, size: 27 }),
+        ...callout(630, 145, '🎯 두 전통의 교차점: 정보조직(분류·시소러스·전거제어·메타데이터) × 상징적 AI(지식표현·논리·추론) = 시멘틱웹 시스템', { tone: 'sky' }),
+      ],
+    }),
+    activitySlide({
+      id: 'w01_quiz',
+      step: '개념 확인',
+      heading: '⚡ 퀴즈: 온톨로지와 링크드데이터',
+      activity: quiz(
+        'w01_quiz',
+        'Glushko의 "표현력의 사다리"에서 계층과 연관(RT)을 넘어, 공리와 제약을 통해 기계 추론기가 명시되지 않은 사실을 도출하게 하는 단계는?',
+        ['용어목록 (Controlled List)', '분류 / 택소노미 (Taxonomy)', '시소러스 (Thesaurus)', '온톨로지 (Ontology)'],
+        4,
+        25,
+      ),
+      notes: '단순 키워드·계층과 온톨로지의 결정적 차이(공리·제약·기계 추론)를 다시 짚어 줍니다. (3분)',
+    }),
+    activitySlide({
+      id: 'w01_decide',
+      step: '적용과 토론',
+      heading: '🗳 관심 도메인 트랙 탐색하기',
+      activity: {
+        id: 'w01_decide',
+        type: 'decision',
+        prompt: '이번 학기 기말 프로젝트에서 더 관심 있는 트랙을 고르고, 다뤄 보고 싶은 한국 데이터를 적어 보세요.',
+        question: '어느 도메인 트랙에 관심이 있나요?',
+        options: [
+          { id: 'heritage', label: '트랙 A · 문화유산', desc: '회화·도자·국가유산·판소리·감각유산 (ArCo, Polifonia, Odeuropa)' },
+          { id: 'biohealth', label: '트랙 B · 바이오헬스', desc: '감염병 분류·식품 알레르기·급식 추적 (CODO, FATO)' },
+          { id: 'undecided', label: '아직 탐색 중', desc: '8주차 착수 전까지 공개 온톨로지를 둘러보고 결정' },
+        ],
+        reasonLabel: '다뤄 보고 싶은 세부 주제나 한국 데이터',
+        reasonPlaceholder: '예) 국가유산 지정·해제 이력, 학교급식 알레르겐 표시 등',
+        counterLabel: '예상되는 어려움이나 궁금한 점',
+        counterPlaceholder: '예) Protégé 사용법, 데이터 정제 방법 등',
+      },
+      notes: '학생들의 관심 트랙 분포를 실시간으로 확인해 8주차 팀 빌딩 참고 자료로 활용합니다. (5분)',
+    }),
+    summarySlide({
+      id: 'w01_summary',
+      week: 1,
+      points: [
+        '시멘틱웹은 정보조직 전통과 상징적 AI 전통의 교차점이다.',
+        '표현력의 사다리: 용어목록 → 분류 → 시소러스 → 온톨로지 (필요한 만큼만 올라간다).',
+        '온톨로지의 차별점은 공리·제약과 추론기를 통한 자동 분류·도출이다.',
+        '설계의 타당성은 설득이 아니라 논리 평가로 입증한다.',
+      ],
+      nextWeek: '2주차 · 집합, 함수, 가환도표, 그리고 olog (Spivak 2장)\n"모든 화살표는 함수다"라는 황금률을 직접 연습합니다.',
+      assignment: 'Glushko 6장(6.3, 6.8.1) 발췌 읽기 및 관심 도메인 공개 데이터 1곳 둘러보기',
+      notes: '수업 마무리 및 Q&A (3분)',
+    }),
+  ],
+})
+
+// ── 2주차: 집합, 함수, 가환도표, 그리고 olog ──
+export const WEEK_02 = buildWeekLesson({
+  id: 'ologs',
+  week: 2,
+  shortTitle: '집합, 함수, 가환도표, 그리고 olog',
+  phase: '이론 · Spivak 2장',
+  slides: [
+    coverSlide({
+      id: 'w02_cover',
+      week: 2,
+      phase: '이론',
+      mainTitle: '집합, 함수, 가환도표,\n그리고 olog',
+      subtitle: '원소에서 화살표로.\n"모든 화살표는 정확히 하나로 가는 함수다"라는 모델링 황금률',
+      reading: 'Spivak, Category Theory for the Sciences, 2장',
+      notes: '수학 배경이 달라도 오늘 분량의 절반은 이미 아는 개념 복습임을 안심시키며 시작합니다. (2분)',
+    }),
+    activitySlide({
+      id: 'w02_poll',
+      step: '진단 활동',
+      heading: '📊 다음 중 수학적 "함수(Function)"인 것은?',
+      activity: poll(
+        'w02_poll',
+        '원천 집합의 모든 원소가 도착 집합의 원소 "정확히 하나"로 가는 것을 모두 고르세요.',
+        ['회화 작품 → 제작연도', '작가 → 작품', '회화 작품 → 소장품번호', '사람 → 좋아하는 회화'],
+        true,
+      ),
+      notes: '작가→작품(1:N), 사람→좋아하는 회화(0개 또는 여럿)는 함수가 아님을 짚어 줍니다. 오늘 수업의 핵심 조건입니다. (4분)',
+    }),
+    contentSlide({
+      id: 'w02_func_terms',
+      step: '핵심 개념 1',
+      heading: '집합과 함수, 그리고 세 가지 용어',
+      notes: '집합 = 타입(온톨로지의 클래스), 함수 = 단사·전사·곱집합 용어를 정리하고 합성(g ∘ f)을 소개합니다. (8분)',
+      elements: [
+        ...card(80, 196, 460, 350, '단사 (Injective)', '다른 것은 다른 곳으로.\nf(a) = f(b) ⇒ a = b\n\n예: 작품 → 소장품번호\n번호가 같으면 같은 작품', { color: NAVY, size: 27 }),
+        ...card(570, 196, 460, 350, '전사 (Surjective)', '도착 집합에 빠짐없이 도달.\nB의 모든 원소가 누군가의 값\n\n예: 작품 → 소장기관\n(모든 기관이 최소 1점 소장 시)', { color: ACCENT, size: 27 }),
+        ...card(1060, 196, 460, 350, '곱집합 (A × B)', '순서쌍 (a, b) 전부의 집합.\n\n예: {작품} × {전시}\n→ 다음 주 "곱"의 재료', { color: NAVY, size: 27 }),
+        ...formula(80, 588, 1440, 165, '화살표 합성:   회화 작품  —f(소장처)→  소장 기관  —g(위치)→  도시     ⇒     g ∘ f : 작품 → 도시', { size: 32, fill: '#ecfdf5', color: NAVY }),
+      ],
+    }),
+    contentSlide({
+      id: 'w02_olog',
+      step: '핵심 개념 2',
+      heading: '가환도표와 olog (Ontology Log)',
+      notes: 'olog는 상자(타입) + 화살표(함수적 관계) + 자연어 문장 읽기 규칙 + 가환도표(✓)로 구성됩니다. (9분)',
+      elements: [
+        ...card(80, 196, 700, 360, '✅ 가환도표 (Commutative Diagram)', '어느 경로로 합성해도 결과가 같다는 선언.\n\n대학원생 —지도받는다→ 지도교수 —소속→ 학과\n대학원생 —————————소속→ 학과\n\n등식: is advised by ; belongs to ≃ belongs to\n"모든 대학원생은 지도교수와 같은 학과에 속한다."', { color: NAVY, size: 26 }),
+        ...card(810, 196, 710, 360, '📦 olog 읽기 규칙', '• 상자: 부정관사 명사구 (a painting, a person)\n• 화살표: 함수적 관계 (제작자는, 소장기관은)\n• 검산: [상자] + [화살표] + [도착 상자]\n  → "회화 작품의 제작자는 사람이다."\n\n※ ERD 등 개념모델에서 온톨로지로 변환하기 용이', { color: ACCENT, size: 26 }),
+        ...callout(590, 170, '⚠️ olog의 황금률: 모든 화살표는 반드시 함수여야 합니다!\n다대다 관계(예: 공동 제작, 좋아함)는 직행 화살표로 그리면 위반입니다. 관계 자체를 상자(타입)로 승격하거나 도착지를 집합으로 바꿔야 합니다.', { tone: 'amber' }),
+      ],
+    }),
+    contentSlide({
+      id: 'w02_n2m',
+      step: '모델링 수선 기법',
+      heading: '다대다 관계를 함수적 화살표로 고치는 두 방법',
+      notes: '관계에 날짜·강도·역할 등 속성(살)을 붙여야 한다면 반드시 "해결 1: 관계를 타입으로 승격"을 써야 함을 강조합니다. DB 조인 테이블과 동일합니다. (7분)',
+      elements: [
+        ...card(80, 196, 700, 420, '해결 1 · 관계를 타입으로 승격 (권장 ⭐)', '[좋아함 기록 (p, w)]\n  ├─ 그 사람은 → [사람]\n  └─ 그 작품은 → [회화 작품]\n\n• 다대다 관계가 함수 2개로 분해됨\n• 날짜, 강도, 역할 등 추가 화살표 부착 가능\n• DB의 조인 테이블(Join Table)과 동일한 구조', { color: NAVY, size: 27 }),
+        ...card(810, 196, 710, 420, '해결 2 · 도착지를 집합의 집합으로', '[사람] —좋아하는 작품들은→ [회화 작품들의 집합]\n\n• f(민수) = {세한도, 인왕제색도, 미인도}\n• 화살표는 함수적이지만,\n• 관계 자체에 추가 정보를 붙일 자리가 없음', { color: ACCENT, size: 27 }),
+        ...callout(648, 125, '🎯 과제 채점 기준: 공동 제작("회화 → 제작자")이 무너지면 [제작 참여] 타입을 세워 회화·사람으로 각각 함수 화살표를 내세요.'),
+      ],
+    }),
+    activitySlide({
+      id: 'w02_quiz',
+      step: '개념 확인',
+      heading: '⚡ 퀴즈: olog 황금률과 다대다 해결',
+      activity: quiz(
+        'w02_quiz',
+        '공동 제작이 가능한 영화 도메인에서 "영화 → 감독" 화살표가 함수가 되지 않을 때, 날짜나 역할 정보까지 함께 붙이기 위한 가장 좋은 olog 수선법은?',
+        ['화살표를 점선으로 바꾼다', '[연출 참여] 타입을 만들고 영화·사람으로 화살표 2개를 낸다', '감독 이름을 하나의 문자열로 합쳐 적는다', '단사(injective) 조건을 추가한다'],
+        2,
+        25,
+      ),
+      notes: '11주차 OWL 예시(지정 이벤트, 전승 이벤트)까지 그대로 이어지는 가장 중요한 모델링 기본기입니다. (3분)',
+    }),
+    boardSlide({
+      id: 'w02_board',
+      step: '팀 실습',
+      heading: '👥 팀 보드: 도서관/문화유산 olog 스케치',
+      cols: ['상자 (타입 · a X)', '함수적 화살표 (관계)', '가환도표 (경로 동치 ✓)'],
+      prompt: '팀별로 "도서 대출" 또는 "작품 전시" 장면을 골라 상자·함수적 화살표·가환도표를 포스트잇으로 제안해 보세요.',
+      notes: '화살표마다 "원소 하나가 정확히 하나로 가는가?"를 교수자가 순회하며 검산합니다. (10분)',
+    }),
+    summarySlide({
+      id: 'w02_summary',
+      week: 2,
+      points: [
+        '함수는 모든 원소가 정확히 하나의 값으로 가는 대응이다 (단사·전사·곱집합 구분).',
+        '화살표 합성(g ∘ f)과 가환도표(✓)로 도메인의 규칙을 그림으로 선언한다.',
+        'olog 황금률: 모든 화살표는 함수. 다대다 관계는 관계 자체를 타입으로 승격한다.',
+      ],
+      nextWeek: '3주차 · 곱(Product)과 쌍대곱(Coproduct) (Spivak §3.1)\nAND(×)와 OR(⊔)의 수학, 그리고 보편 성질(Universal Property).',
+      assignment: '내 관심 도메인 olog 1장 작성 (상자 6개 이상, 가환도표 1개 이상) · 다음 주 퀴즈 대비!',
+      notes: '다음 주 3주차는 퀴즈(10%)가 있음을 미리 공지합니다. (2분)',
+    }),
+  ],
+})
+
+// ── 3주차: 곱과 쌍대곱 (Products & Coproducts) ──
+export const WEEK_03 = buildWeekLesson({
+  id: 'products',
+  week: 3,
+  shortTitle: '곱과 쌍대곱 (Products & Coproducts)',
+  phase: '이론 · Spivak §3.1',
+  slides: [
+    coverSlide({
+      id: 'w03_cover',
+      week: 3,
+      phase: '이론',
+      mainTitle: '곱과 쌍대곱\nProducts & Coproducts',
+      subtitle: '집합을 조립하는 두 가지 방법: AND(×)와 OR(⊔).\n내부 구조가 아닌 "연결 방식"으로 정의하는 보편 성질',
+      reading: 'Spivak, Category Theory for the Sciences, §3.1',
+      notes: '오늘 수업에는 3주차 퀴즈(10%)가 포함되어 있습니다. 집합을 조립하는 두 문법을 직관적인 격자·케이스 비유로 설명합니다. (2분)',
+    }),
+    activitySlide({
+      id: 'w03_open',
+      step: '생각 열기 · 연습 3.1.2.4',
+      heading: '📊 "전화기"는 휴대폰 ⊔ 유선전화인가?',
+      activity: poll(
+        'w03_open',
+        '집합 ⌈a phone⌉을 ⌈a cell phone⌉ ⊔ ⌈a landline phone⌉(서로소 합집합)으로 볼 수 있을까요?',
+        ['그렇다 (겹치지도 빠지지도 않는다)', '아니다 — 겹치는 것(교집합)이 있다', '아니다 — 어느 쪽도 아닌 것(누락)이 있다', '둘 다 문제가 있다 (중복 + 누락)'],
+      ),
+      notes: 'VoIP/인터넷 전화, 스마트폰+유선 겸용 등을 끌어내며 서로소(disjoint)와 망라성(exhaustive) 두 판정 기준을 도출합니다. (4분)',
+    }),
+    contentSlide({
+      id: 'w03_product',
+      step: '핵심 개념 1',
+      heading: '곱 (Product, X × Y): 순서쌍과 관계',
+      notes: '수강신청은 학생×과목 격자의 부분집합입니다. 성적 함수는 격자 전체가 아니라 수강신청 부분집합 위에서 정의됩니다. (8분)',
+      elements: [
+        ...card(80, 196, 690, 390, '✖️ 곱집합과 사영 (Projection)', 'X × Y = { (x, y) | x ∈ X, y ∈ Y }\n• π₁ : X × Y → X (열 읽기)\n• π₂ : X × Y → Y (행 읽기)\n• 원소 수: |X × Y| = |X| · |Y|\n\n덧셈도 함수 문법 그대로:  + : ℤ × ℤ → ℤ', { color: NAVY, size: 26 }),
+        ...card(810, 196, 710, 390, '📋 관계 (Relation) = 곱의 부분집합', '수강신청 ⊆ 학생 × 과목\n\n• grade : 수강신청 → 등급\n  ("안 듣는 과목의 성적"은 도메인에 없음)\n• π₁(누가) → 학생, π₂(무엇을) → 과목\n• DB 조인 테이블의 외래키 2개 = π₁, π₂', { color: ACCENT, size: 26 }),
+        ...callout(616, 150, '🏆 곱의 보편 성질(Universal Property): f: A → X와 g: A → Y가 주어지면, π₁∘h = f이고 π₂∘h = g를 만족하는 유일한 함수 h = ⟨f, g⟩ : A → X×Y가 존재한다. ("수강 사유" 칸이 있으면 재량이 생겨 탈락!)', { tone: 'sky' }),
+      ],
+    }),
+    contentSlide({
+      id: 'w03_coproduct',
+      step: '핵심 개념 2',
+      heading: '쌍대곱 (Coproduct, X ⊔ Y): 출신이 추적되는 합집합',
+      notes: 'product와 화살표 방향이 완전히 반대(co-)입니다. 프로그래밍의 if/elif/switch문이 바로 coproduct에서 나가는 함수입니다. (8분)',
+      elements: [
+        ...card(80, 196, 690, 390, '➕ 서로소 합집합 (Disjoint Union)', '• 포함사상(inclusion): i₁: X → X⊔Y, i₂: Y → X⊔Y\n• 겹치는 원소도 출신 꼬리표를 달아 구별 보관\n• 크기: |X ⊔ Y| = |X| + |Y|\n\n예: 좌석 = 이코노미 ⊔ 비즈니스\n예: 등록상태 = 재학생 ⊔ 휴학생', { color: NAVY, size: 26 }),
+        ...card(810, 196, 710, 390, '🔀 Slogan 3.1.2.8 · 케이스 정의 함수', '"경우로 나뉘는 행동엔 coproduct가 있다."\n\nf: X → A와 g: Y → A가 있으면\n{f, g} : X ⊔ Y → A 가 유일하게 유도됨.\n\n• 재학생 → 수강신청 안내\n• 휴학생 → 복학 안내', { color: ACCENT, size: 26 }),
+        ...table(80, 616, [300, 570, 570], 78, [
+          ['구분', '곱 (Product, ×)', '쌍대곱 (Coproduct, ⊔)'],
+          ['직관 / 논리 / 화살표', '둘 다 (AND) · 안으로 들어오는 ⟨f, g⟩', '둘 중 하나 (OR) · 밖으로 나가는 {f, g}'],
+        ], { size: 24 }),
+      ],
+    }),
+    activitySlide({
+      id: 'w03_quiz',
+      step: '개념 확인',
+      heading: '⚡ 퀴즈: 곱과 쌍대곱 자격 심사',
+      activity: quiz(
+        'w03_quiz',
+        '수강신청서 서식 P에 [학생], [과목] 외에 [수강 사유] 칸을 추가했다면, 곱(학생 × 과목)의 보편 성질 중 어느 조건을 어기게 되나요?',
+        ['사영(π₁, π₂)으로 학생과 과목을 읽을 수 없다', '출처 A에서 서식 P로 옮겨 적는 방법(h)이 유일하지 않다', '원소 개수가 |학생| + |과목|이 된다', '포함사상(i₁, i₂)의 방향이 반대로 바뀐다'],
+        2,
+        30,
+      ),
+      notes: '곱은 두 정보만 남김도 모자람도 없이 담아야 h가 유일합니다. (3분)',
+    }),
+    activitySlide({
+      id: 'w03_short',
+      step: '적용 실습',
+      heading: '✍️ 현실 분류의 서로소·망라성 점검',
+      activity: {
+        id: 'w03_short',
+        type: 'short',
+        prompt: '대학 구성원 분류 "재학생 ⊔ 휴학생"이나 도서관 자료 분류 중 하나를 골라, ① 겹치는 경계 사례와 ② 빠지는 경계 사례(교환학생·수료생 등)를 적어 보세요.',
+        placeholder: '예) 수료생은 재학생도 휴학생도 아니므로 망라성이 깨진다. 따라서 별도 범주가 필요하다.',
+      },
+      notes: '현실 분류체계가 수학적 coproduct에서 흔들리는 지점을 직접 찾아보게 합니다. (7분)',
+    }),
+    summarySlide({
+      id: 'w03_summary',
+      week: 3,
+      points: [
+        '곱(X × Y)은 순서쌍과 사영(π₁, π₂)이며, 관계는 곱의 부분집합이다.',
+        '쌍대곱(X ⊔ Y)은 출신이 추적되는 서로소 합집합이며, 케이스 분기 함수와 연결된다.',
+        '보편 성질은 내부 구조가 아니라 "다른 대상들과 어떻게 연결되는가"로 정의한다.',
+      ],
+      nextWeek: '4주차 · 카테고리의 전조: Graphs, Orders, Databases (Spivak 4장)\n영화 스키마(TMDb credits) 역설계 실습이 진행됩니다.',
+      assignment: '실습 예습: TMDb movie-credits API 문서, Schema.org/Movie, Wikidata Q61448040(기생충) 읽어오기',
+      notes: '다음 주 대면 실습을 위한 리딩 3건을 꼭 공지하세요. (2분)',
+    }),
+  ],
+})
+
+// ── 4주차: 카테고리의 전조 — 그래프, 순서, 데이터베이스 ──
+export const WEEK_04 = buildWeekLesson({
+  id: 'precategories',
+  week: 4,
+  shortTitle: '그래프, 순서, 그리고 DB 스키마',
+  phase: '이론 · Spivak 4장',
+  slides: [
+    coverSlide({
+      id: 'w04_cover',
+      week: 4,
+      phase: '이론',
+      mainTitle: '카테고리의 전조:\n그래프 · 순서 · 스키마',
+      subtitle: '모든 olog는 그래프다. 모든 컬럼은 기본키 아니면 외래키다.\n스키마 = (그래프 G, 경로 동치 ≃)',
+      reading: 'Spivak, Category Theory for the Sciences, 4장 · TMDb / Schema.org / Wikidata',
+      notes: '다음 주 카테고리 정의를 위한 세 가지 재료(그래프·순서·DB 스키마)를 한자리에 모으고, 후반부에 영화 스키마 역설계 실습을 합니다. (2분)',
+    }),
+    contentSlide({
+      id: 'w04_graph_path',
+      step: '핵심 개념 1',
+      heading: '그래프와 경로 (Graph & Path)',
+      notes: 'Path_G는 끝점이 맞아야만 이어붙일 수 있어서 모노이드가 아닙니다. 바로 이 조건부 합성 구조가 다음 주 "카테고리"가 됩니다. (7분)',
+      elements: [
+        ...card(80, 196, 690, 390, '🕸️ 정의 4.3.1.1 · 그래프 G = (V, A, src, tgt)', '• V: 정점(vertex)의 집합\n• A: 화살표(arrow)의 집합\n• src, tgt: A → V (출발·도착 함수)\n\n모든 olog는 그래프다!\n여기에 ① 읽기 라벨 ② 경로 동치 선언이 얹힌 것.', { color: NAVY, size: 26 }),
+        ...card(810, 196, 710, 390, '🛤️ 경로의 이어붙이기 (++)', 'p: v → w 와 q: w → x  ⇒  p ++ q : v → x\n• 길이 0: 자명한 경로 [ ]ᵥ (항등원 역할)\n• 함정(연습 4.3.2.5): Path_G는 모노이드가 아니다!\n  끝점이 맞아야만 합성 가능하기 때문.\n  → "조건부 합성" 구조 = 카테고리!', { color: ACCENT, size: 26 }),
+        ...callout(620, 145, '📌 경로 동치 선언 (PED, Path Equivalence Declaration): 2주차에 ✓로 그리던 가환도표를 공식적으로 p ≃ q 라고 부릅니다.'),
+      ],
+    }),
+    contentSlide({
+      id: 'w04_orders_db',
+      step: '핵심 개념 2',
+      heading: '순서의 세 등급과 DB 스키마의 해부',
+      notes: '분류 계층(BT/NT, ⊆)은 부분순서입니다. 또한 데이터 컬럼조차 문자열/정수 잎 테이블로의 외래키(함수)로 통일됨을 강조하세요. (8분)',
+      elements: [
+        ...table(80, 196, [280, 440, 720], 86, [
+          ['순서 등급', '조건', '문헌정보학 예시 / 특징'],
+          ['원순서 (preorder)', '반사성 + 추이성', 's ≲ s,  s ≲ s′ ≲ s″ ⇒ s ≲ s″'],
+          ['부분순서 (partial order)', '+ 반대칭성 (맞물림 금지)', '분류 계층 BT/NT, ⊆ (청자와 백자는 비교 불가)'],
+          ['전순서 (linear order)', '+ 비교가능성', '연도·번호 순 (어느 두 원소든 크기 비교 가능)'],
+        ], { size: 23 }),
+        ...callout(572, 195, '🗄️ 스키마 = 그래프 + 경로 동치 (정의 4.5.2.7)\n• 모든 DB 컬럼은 기본키(PK) 아니면 외래키(FK)다 — 이름·연도 같은 값 컬럼도 잎(leaf) 테이블로의 외래키!\n• 백화점 예: Emp.manager.worksIn ≃ Emp.worksIn  /  Dept.secretary.worksIn ≃ Dept\n• 업무 규칙(Business Rule)이 곧 가환도표(PED)이고, PED들이 생성하는 동치관계가 합동(congruence, ≃)이다.', { tone: 'sky', size: 25 }),
+      ],
+    }),
+    activitySlide({
+      id: 'w04_order',
+      step: '개념 확인',
+      heading: '🔢 순서 맞추기: 영화 스키마 역설계 절차',
+      activity: {
+        id: 'w04_order',
+        type: 'order',
+        prompt: 'TMDb movie credits JSON 응답을 카테고리론적 DB 스키마로 역설계하는 4단계를 순서대로 배치하세요.',
+        cards: [
+          { id: 's1', label: '1단계: 정점(테이블)과 화살표(FK) 표 작성', desc: 'cast/crew가 어느 두 테이블의 쌍 타입인지 명시' },
+          { id: 's2', label: '2단계: 값 컬럼을 잎(leaf) 테이블로 뽑아 그래프 그리기', desc: 'name, character 등도 문자열 테이블로의 화살표로 표현' },
+          { id: 's3', label: '3단계: 같은 곳에 도달하는 두 경로를 찾아 PED 선언', desc: '없다면 어떤 화살표를 추가해야 생기는지 기록' },
+          { id: 's4', label: '4단계: Schema.org · Wikidata와 비교 공유', desc: '같은 영화 도메인에서 왜 다른 그래프가 나왔는지 토론' },
+        ],
+        shuffled: ['s3', 's1', 's4', 's2'],
+      },
+      notes: '실습을 시작하기 전에 전체 4단계 흐름을 학생들에게 각인시킵니다. (3분)',
+    }),
+    boardSlide({
+      id: 'w04_board',
+      step: '대면 실습 · 영화 스키마 역설계',
+      heading: '👥 팀 보드: TMDb Credits 역설계',
+      cols: ['정점 (테이블 · 잎 테이블)', '화살표 (외래키 · credit 쌍 타입)', '경로 동치 (PED) 또는 추가 제안'],
+      prompt: 'TMDb movie credits JSON에서 뽑아낸 테이블, 외래키, 경로 동치 후보를 팀별로 올려 비교해 보세요.',
+      notes: '같은 JSON 응답에서 팀마다 다른 그래프(예: credit을 Person→Movie 화살표로 놓을지, 쌍 타입으로 승격할지)가 나오는 지점이 핵심 토론거리입니다. (15분)',
+    }),
+    summarySlide({
+      id: 'w04_summary',
+      week: 4,
+      points: [
+        '그래프 G = (V, A, src, tgt)이며, 경로 합성은 끝점이 맞아야 가능한 조건부 합성이다.',
+        '분류 계층은 부분순서(반사성·추이성·반대칭성)이다.',
+        '스키마 = (그래프 G, 합동 ≃). 모든 컬럼은 기본키(PK) 또는 외래키(FK)다.',
+      ],
+      nextWeek: '5주차 · 카테고리와 함자 (Spivak 5장)\n"스키마는 카테고리이고, 인스턴스(데이터)는 Set으로 가는 함자다!"',
+      assignment: 'Spivak 5장 핵심 읽기 + 「프로그래머를 위한 카테고리 이론 1장」 블로그 읽고 오기',
+      notes: '드디어 다음 주 카테고리·함자의 주인공 정리가 등장함을 예고하며 마무리합니다. (2분)',
+    }),
+  ],
+})

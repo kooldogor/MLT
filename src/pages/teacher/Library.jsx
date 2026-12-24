@@ -40,6 +40,7 @@ export default function Library() {
   const [mine, setMine] = useState(null)
   const [shared, setShared] = useState([])
   const [busy, setBusy] = useState('')
+  const [phaseFilter, setPhaseFilter] = useState('all')
 
   const reload = () => {
     listMyLessons(user.uid).then(setMine).catch(() => setMine([]))
@@ -160,20 +161,56 @@ export default function Library() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-extrabold text-slate-900">기본 샘플 강의</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-extrabold text-slate-900">기본 샘플 강의 (1~14주차 포함)</h2>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { id: 'all', label: '전체' },
+              { id: 'theory', label: '이론 (1–7주)' },
+              { id: 'design', label: '설계·평가 (8–11주)' },
+              { id: 'build', label: '구축·검증 (12–14주)' },
+              { id: 'sample', label: '개론 샘플' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setPhaseFilter(tab.id)}
+                className={`min-h-[38px] rounded-full px-3.5 text-sm font-semibold transition ${
+                  phaseFilter === tab.id ? 'bg-brand text-white shadow-sm' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className={GRID}>
-          {Object.values(BUILTIN_LESSONS).map((l) => (
-            <LibCard key={l.id} lesson={l} sub={`${l.subject} · ${l.unit} · ${l.slides.length}장`} badge="⭐ 기본">
-              <div className="flex flex-wrap gap-2">
-                <a href={`/preview?mode=stage`} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center rounded-lg bg-brand-soft px-4 font-medium text-brand-dark">
-                  ▶ 미리보기
-                </a>
-                <Button variant="outline" size="sm" disabled={busy === l.id} onClick={() => copyFrom(l)}>
-                  내 자료로 복사해 고치기
-                </Button>
-              </div>
-            </LibCard>
-          ))}
+          {Object.values(BUILTIN_LESSONS)
+            .filter((l) => {
+              if (phaseFilter === 'all') return true
+              if (phaseFilter === 'sample') return !l.week
+              if (phaseFilter === 'theory') return l.week >= 1 && l.week <= 7
+              if (phaseFilter === 'design') return l.week >= 8 && l.week <= 11
+              if (phaseFilter === 'build') return l.week >= 12 && l.week <= 14
+              return true
+            })
+            .map((l) => (
+              <LibCard
+                key={l.id}
+                lesson={l}
+                sub={`${l.subject} · ${l.unit} · ${l.slides.length}장`}
+                badge={l.week ? `📘 ${l.week}주차` : '⭐ 기본'}
+              >
+                <div className="flex flex-wrap gap-2">
+                  <a href={`/preview?lesson=${encodeURIComponent(l.id)}&mode=stage`} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center rounded-lg bg-brand-soft px-4 font-medium text-brand-dark">
+                    ▶ 미리보기
+                  </a>
+                  <Button variant="outline" size="sm" disabled={busy === l.id} onClick={() => copyFrom(l)}>
+                    내 자료로 복사해 고치기
+                  </Button>
+                </div>
+              </LibCard>
+            ))}
         </div>
       </section>
 
