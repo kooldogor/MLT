@@ -112,7 +112,7 @@ export default function Screen() {
   const activePointer = localPointer ?? session?.pointer ?? null
 
   useEffect(() => {
-    document.title = mode === 'projector' ? '프로젝터 · 쏘클래테스' : mode === 'tablet' ? '태블릿 판서 · 쏘클래테스' : '스크린 · 쏘클래테스'
+    document.title = mode === 'projector' ? '프로젝터 · LIS(SEM)' : mode === 'tablet' ? '태블릿 판서 · LIS(SEM)' : '스크린 · LIS(SEM)'
   }, [mode])
 
   if (session === undefined || (session && !lessonIndex)) return <Spinner />
