@@ -1,5 +1,5 @@
 // 「시멘틱웹시스템구축론연구」 14주차 공통 슬라이드 빌더 도우미
-// 좌표는 OnClass 1600×900 무대 기준 (slideKit.js 래핑)
+// 좌표는 LIS(SEM) 1600×900 무대 기준 (slideKit.js 래핑)
 import { newElement } from '../../model.js'
 import {
   ACCENT,

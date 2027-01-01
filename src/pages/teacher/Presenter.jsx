@@ -152,7 +152,7 @@ export default function Presenter() {
     }).catch(() => {})
   }
 
-  const openScreen = () => window.open(`/t/${sessionId}/screen?mode=projector`, `onclass-screen-${sessionId}`, 'popup,width=1280,height=720')
+  const openScreen = () => window.open(`/t/${sessionId}/screen?mode=projector`, `lis-sem-screen-${sessionId}`, 'popup,width=1280,height=720')
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
